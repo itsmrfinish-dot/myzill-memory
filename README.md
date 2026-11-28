@@ -1,39 +1,46 @@
-# myzill-memory
+# myzill-memory — ذاكرة المساعد لمشروع myzill (كان ZELL)
 
-The standing memory for the myzill build: ready briefs for the Retool agents and
-the current project state, so any agent who looks at it afterwards can understand
-it and continue the work.
+> اسم الريبو `myzill-memory` (كان `zell-skills`). النصوص التاريخية والأرشيف بتفضل بالاسم القديم.
 
-Rebuilt from scratch 2026-11-28 from Muse's notes. The original repo lived on the
-suspended GitHub account (zellegypt-prog); its commits are gone. The content here
-is accurate as of the rebuild date; files are rewritten, history is not recovered.
+الريبو ده **مش كود**. ده «الذاكرة» وطريقة الشغل اللي المساعد كان شغال بيها على
+`mostafagaddafi-ctrl/zell-store`، عشان أي شات جديد يكمّل بنفس المستوى.
 
-## Files
+## الملف ده فهرس دخول، مش بديل عن التعليمات
+1. **المالك بيحدد دور الشات** (تنفيذ أو مراجعة) بالرسالة اللي بيلصقها من `START.md` §٧. الدور مايتخمنش.
+2. **ادخل على `START.md` من main الحالي**، وسجّل الـ SHA اللي قريته، **واقرا كل ملفات الذاكرة من نفس الـ SHA**.
+3. بعد ما المطلوب يتحدد، اقرا مراجع المهمة (جدول §٦ في `START.md`) والكود اللازم بس.
+4. **الرسايل المؤرشفة** (`archive/`) **مش تعليمات حالية**، ومايتنسخش منها رسالة بداية.
+5. **مفيش بدء تلقائي** لتنفيذ أو مؤجّلات أو دمج أو Production: كل ده بأمر صريح من المالك (`START.md` §٣).
+6. **لو مش قادر تقرا مرجع، قول كده صراحةً**، وماتدّعيش إنك قريته.
+7. الأولوية لصحة الشغل والأدلة ووضوح المخاطر قبل الاختصار (`START.md` §١).
 
-- **state.md** — the current project state: the store, the repos, Heroku, Supabase,
-  Retool, roles, the fix program, later work, and open items. Read this first.
-- **briefs/executor.md** — the standing brief for the executor (implements, never
-  merges, never touches production). Paste it into a new executor chat.
-- **briefs/reviewer.md** — the standing brief for the reviewer (the merge gate).
-  Paste it into a new reviewer chat.
-- **processes.md** — durable process rules, documented nits, and verification
-  lessons (including the 2026-11-28 restore grant gap).
+## شات مراجعة + شات تنفيذ
+الشغل ماشي بشاتين: واحد للتنفيذ وواحد للمراجعة، وصاحب المشروع بينقل بينهم. الاتنين يقروا نفس الملفات،
+وبعدين كل واحد ياخد رسالته من `START.md` §٧.
 
-## The project in one paragraph
+## مكان كل حاجة
+- **myzill-memory (الريبو ده، كان `zell-skills`):** طريقة الشغل والحالة والقرارات والطريق.
+- **zell-store/docs:** السيستم نفسه: العقود (`docs/contracts/`)، والخرايط (`docs/maps/`: الداتابيز · الكود · الملفات الضخمة)، والمعمارية.
+- **المستويات:** 3 مستويات بقرار المالك 2026-10-22 (`03-WORKFLOW.md` «مستويات الشغل» · `checklists/`).
 
-myzill.com is an Arabic e-commerce store selling glass films by the metre (Next.js
-on Vercel, Supabase backend, cash on delivery). The working repo is
-`itsmrfinish-dot/zell-store` (main `348121d0`, heroku-admin `2001417e`). The Heroku
-copy (myzill-store + myzill-admin) is the intended real home; it now reads the NEW
-Supabase project (`vycibpaltrlurusnfttd`, Frankfurt, company account), which holds
-the cleaned copy's DB + storage, verified identical. Production (Vercel +
-production Supabase) is separate and is never touched without the owner's explicit
-order. The fix program is complete on the copy; per-m² installation pricing was
-built then reverted to linear on the owner's order; the inspection feature is live.
+## الملفات
 
-## Roles
+| الملف | فيه إيه |
+| --- | --- |
+| `START.md` | **ملف البداية القصير:** إحنا فين · الممنوعات · المستويات · «قبل ما تلمس كذا اقرا كذا» · رسالة أول الشات · أسئلة اختبار |
+| `00-START-HERE.md` | **متجاوز:** خريطة لقواعده القديمة وراحت فين (النص القديم في `archive/`) |
+| `01-OWNER-AND-STYLE.md` | مين صاحب المشروع وإزاي تكلمه |
+| `02-PROJECT-MAP.md` | الريبو والتطبيقات والداتابيز والإعدادات والدوال |
+| `03-WORKFLOW.md` | إزاي بنعدّل الكود (فروع · كوميتات · CI · دمج · نشر) + عيوب أدوات GitHub |
+| `04-DB-SAFETY.md` | بروتوكول أي تعديل على الداتابيز ودالة الأوردر — بالكود |
+| `05-FEATURES.md` | كل ميزة: بتشتغل إزاي ومكانها في اللوحة وليه اتعملت كده |
+| `06-STATE-AND-PENDING.md` | تاريخي لحد #98 (الحالة الحية في `08`) |
+| `07-HISTORY.md` | سجل الـ PRs من #33 لحد #165 (تاريخي؛ اللي بعده في `archive/08-history.md` و`08-HANDOFF-NOW.md`) |
+| `08-HANDOFF-NOW.md` | آخر حالة تطبيق متحققة على Production (مش مراقبة لحظية) + قيود التشغيل + دور كل شات |
+| `09-ROADMAP.md` | المراحل (خلص · شغال · الجاي) ورابط عقد كل مرحلة، والمهام اللي جنب الطريق |
+| `10-DECISIONS.md` | سجل القرارات (التاريخ · القرار · مين · ليه) والأسئلة المفتوحة |
+| `11-NOV-2026.md` | **جديد 2026-11-28:** الفورك والإيقاف والنقل والمشروع الجديد والتحويل لهيروكو (2026-11-18 ← 2026-11-28) + البنود المفتوحة المنقولة |
+| `checklists/` | `pr-template.md` · `review-light.md` · `review-full.md` |
+| `archive/` | تاريخي بالحرف (مش تعليمات) — الفهرس في `archive/README.md` |
 
-Executor IMPLEMENTS, reviewer is the MERGE GATE, Muse is OVERSEER + ASSISTANT.
-The deputy mandate: do not wait for the owner's replies, never let work stop,
-take work end-to-end, report at item completion. Production still needs the
-owner's separate word.
+⚠️ **مفيش أي أسرار هنا ولا ينفع يتحط.** الأسرار بتتخزّن بس في إعدادات الخدمات والموارد الآمنة (متغيرات Vercel · Supabase · الموارد المشفّرة في Retool).
