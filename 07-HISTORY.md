@@ -148,3 +148,11 @@
 
 - **PRs على الفورك `zellegypt-prog/zell-store` (2026-11-22/27):** #3 (0028 تنضيف) · #4 (0029 تنضيف) · #13/#15 (0030 حذف الكوبون) · #14 («الباقي») · #24 (concurrency في CI) · #25 (5 nits) · #26 (sync) · #27 (توجّل المعاينة، 0033) · #30/#33 (المتر المربع، 0034/0035) · #35/#36 (الرجوع للطولي، 0036). **PR #1 على `itsmrfinish-dot/zell-store`** (CI على ubuntu-latest) اتدمج 2026-11-28 ← main `348121d0`.
 - **PR #37 — نفس الرقم، PR مختلف:** PR #37 في الريبو الأصلي = Draft لوجو قديم (للمقارنة بس، من 2026-10-02؛ مابيتحسبش في قاعدة «PR واحد في المرة»). PR #37 في الفورك = PR الـ CI (ubuntu-latest) اللي اتعاد بناؤه كـ PR #1 في الريبو الجديد واتدمج. ماتدمجش السجلين.
+
+## META-PIXEL PURCHASE FINAL · 2026-12-18
+
+- في `itsmrfinish-dot/zell-store`: PR #27 دُمج بالـ merge commit `60a63d3` ونُشر على Heroku app `myzill-store` من `main`. Browser Purchase يُرسل مرة واحدة من صفحة الشكر بالقيمة الفعلية EGP؛ CAPI يرسل Purchase من السيرفر بنفس `event_id` (SHA-256 لرقم الطلب)، بلا رقم طلب خام إلى Meta.
+- المالك أضاف `META_PIXEL_CAPI_TOKEN` بنفسه إلى Heroku Config Vars؛ قيمة السر لا تُسجّل في الذاكرة.
+- طلب تجريبي: Browser Pixel نجح، بينما Meta رفض CAPI بالخطأ OAuthException 100/subcode 2804050 لغياب `user_data`. PR #28 أضاف القائمة المحدودة أدناه، CI 27/13/0، مراجعة المنفّذ APPROVED، موافقة المالك، merge commit `71afaae`، ثم النشر.
+- حدّ `user_data` النهائي: `client_ip_address` و`client_user_agent` و`fbp`/`fbc` من كوكيز `_fbp`/`_fbc` فقط؛ لا هاتف ولا `ph`/`em` ولا اسم أو أي بيانات عميل شخصية أخرى.
+- Events Manager: Purchase Active من Browser وServer (Multiple). Event match quality 0.0/10 متوقعة بسبب عدم إرسال بيانات العميل، وليست حاجزًا للإعلان. المسوق يستطيع تشغيل أول إعلان؛ الحكم على الحملات من الطلبات المدفوعة المسلّمة في اللوحة، لا أرقام Meta.
